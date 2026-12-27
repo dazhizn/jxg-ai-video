@@ -1,0 +1,16 @@
+JXG AI Video (jxg-ai-video)
+Copyright (c) 2026 JxgAI
+License: MIT (see LICENSE)
+
+Independent development statement
+=================================
+
+JXG AI Video is independently designed and developed by JxgAI.
+
+- All plugin source code, user interface, provider adapters, validation and
+  generation orchestration are original work.
+- Video generation is implemented directly against the public APIs of the
+  configured providers (Zhipu BigModel, MiniMax, fal.ai), as described in
+  docs/VIDEO_PLUGIN_ARCHITECTURE.md.
+- This plugin does not include or depend on any third-party plugin code,
+  license, account, credits, or hosted API service.

@@ -1,0 +1,10 @@
+{
+  "id": "jxg-ai-video",
+  "name": "JXG AI Video",
+  "version": "2.0.6",
+  "minAppVersion": "1.7.2",
+  "description": "Generate AI videos from text, images, or start and end frames with your own API keys, and save the results to your vault.",
+  "author": "JxgAI",
+  "authorUrl": "https://github.com/dazhizn",
+  "isDesktopOnly": false
+}

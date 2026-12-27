@@ -1,0 +1,8 @@
+node_modules/
+main.js
+*.log
+.DS_Store
+.obsidian-test-profile/
+.obsidian-test-vault/
+.workbuddy/
+data.json
