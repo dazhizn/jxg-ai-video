@@ -10,11 +10,13 @@ $:
             - set -e
             - for f in main.js manifest.json styles.css; do curl -fsSL --retry 3 -o "$f" "https://github.com/dazhizn/jxg-ai-video/releases/download/${CNB_BRANCH}/${f}"; done
             - sha256sum main.js manifest.json styles.css
+            - printf 'JXG AI Video %s\n\nRelease assets are mirrored from https://github.com/dazhizn/jxg-ai-video/releases/tag/%s\nNeeds Obsidian 1.7.2 or later. See README for network and privacy notes.\n' "$CNB_BRANCH" "$CNB_BRANCH" > release_body.md
         - name: Ensure CNB release exists
           type: git:release
           options:
             overlying: true
             latest: true
+            descriptionFromFile: release_body.md
         - name: Upload assets to CNB release
           image: cnbcool/attachments:latest
           settings:
@@ -32,12 +34,14 @@ main:
             - set -e
             - for f in main.js manifest.json styles.css; do curl -fsSL --retry 3 -o "$f" "https://github.com/dazhizn/jxg-ai-video/releases/download/${SYNC_TAG}/${f}"; done
             - sha256sum main.js manifest.json styles.css
+            - printf 'JXG AI Video %s\n\nRelease assets are mirrored from https://github.com/dazhizn/jxg-ai-video/releases/tag/%s\nNeeds Obsidian 1.7.2 or later. See README for network and privacy notes.\n' "$SYNC_TAG" "$SYNC_TAG" > release_body.md
         - name: Ensure CNB release exists
           type: git:release
           options:
             overlying: true
             latest: true
             tag: $SYNC_TAG
+            descriptionFromFile: release_body.md
         - name: Upload assets to CNB release
           image: cnbcool/attachments:latest
           settings:
