@@ -9,11 +9,20 @@
 
 | 文件 | 说明 |
 | --- | --- |
-| `main.js` | 打包后的插件代码（53KB） |
-| `manifest.json` | 插件清单（id：`jxg-ai-video`，版本 2.0.6，作者 JxgAI） |
+| `main.js` | 打包后的插件代码（82,692 字节，版本 2.0.7） |
+| `manifest.json` | 插件清单（id：`jxg-ai-video`，版本 2.0.7，作者 JxgAI） |
 | `styles.css` | 面板与设置页样式 |
 
 同时已把 `jxg-ai-video` 追加到 `<Vault 路径>/.obsidian/community-plugins.json` 的启用列表。
+
+### 学员/课程一键安装（无需访问 GitHub）
+
+从 CNB 镜像 Release 下载对应系统安装器，退出 Obsidian 后双击运行即可（自动定位 Vault、校验 SHA256、安装并启用插件，保留已有 `data.json`）：
+
+- Windows：`install-windows.bat`
+- macOS：`jxg-installer-macos.zip` 解压后运行 `install-macos.command`
+
+下载链接见 `README.zh-CN.md`「安装到 Obsidian」章节。CNB Release 与 GitHub Release 由 `scripts/render-installers.mjs` + `.cnb.yml` 自动对齐。
 
 ### 激活步骤
 

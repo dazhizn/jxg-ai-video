@@ -32,6 +32,7 @@ Model definitions and parameter constraints are maintained in `src/core/models.t
   - Zhipu BigModel (`https://open.bigmodel.cn/api/paas/v4`): submit text/image tasks, query task status, fetch results. Submitted data includes the prompt, parameters, and selected images.
   - MiniMax (`https://api.minimax.io`, `https://api.minimax.cn`): submit text/image/start-end frame tasks, query task status, fetch results. Submitted data includes the prompt, parameters, and selected images.
   - fal.ai (`https://queue.fal.run`, `https://rest.fal.ai`, and result download URLs returned by the provider): upload selected images, submit text/image/start-end frame tasks, query task status, download generated videos.
+- **Installers (optional, desktop only)**: the one-click installers download release assets from the CNB mirror (`https://cnb.cool/dazhizn.ocg/jxg-ai-video`) before copying them into the vault; the plugin itself makes no requests to CNB.
 - **No telemetry**: the plugin has no analytics, tracking, advertising, auto-updates, or remote code loading, and does not send data to any third party other than the selected provider.
 - **Local storage**: settings, API keys, default parameters, redacted logs, and result history are stored in the plugin's local data file (`.obsidian/plugins/jxg-ai-video/data.json`). API keys are stored in plaintext on your device; do not share this file. Generated videos are saved in the configured vault folder. Uninstalling the plugin does not delete generated videos.
 
@@ -46,13 +47,29 @@ npm run build     # produces main.js
 
 ## Installation
 
-Copy `main.js`, `manifest.json`, and `styles.css` into your vault:
+### Community marketplace (requires GitHub access)
+
+Open **Settings → Community plugins → Browse**, search for **JXG AI Video**, and install.
+
+### One-click installers (CNB mirror, no GitHub access required)
+
+The installers download and verify release assets from the CNB mirror, locate your vault automatically, and enable the plugin:
+
+- **Windows**: download [install-windows.bat](https://cnb.cool/dazhizn.ocg/jxg-ai-video/-/releases/download/2.0.7/install-windows.bat), quit Obsidian, and double-click it (if Windows SmartScreen appears, choose **More info → Run anyway**).
+- **macOS**: download [jxg-installer-macos.zip](https://cnb.cool/dazhizn.ocg/jxg-ai-video/-/releases/download/2.0.7/jxg-installer-macos.zip), unzip it, and double-click `install-macos.command` (right-click → Open if macOS warns about the developer).
+
+> The plugin itself needs no GitHub access at runtime; it only talks to the video provider you configure. Obsidian's built-in marketplace install and auto-update use GitHub; without GitHub access, re-run the latest installer to update (plugin settings are preserved). Installers are desktop-only; on iOS use the community marketplace (GitHub access required).
+
+### Manual installation
+
+1. Download the [offline package](https://cnb.cool/dazhizn.ocg/jxg-ai-video/-/releases/download/2.0.7/jxg-ai-video.zip) or the individual files from the [2.0.7 Release](https://github.com/dazhizn/jxg-ai-video/releases/tag/2.0.7).
+2. Copy `main.js`, `manifest.json`, and `styles.css` into your vault:
 
 ```
 <Vault>/.obsidian/plugins/jxg-ai-video/
 ```
 
-Restart Obsidian and enable **JXG AI Video** under Settings → Community plugins. See `docs/LOCAL_INSTALLATION_GUIDE.md` for more details.
+3. Restart Obsidian and enable **JXG AI Video** under Settings → Community plugins. See `docs/LOCAL_INSTALLATION_GUIDE.md` for more details.
 
 ## Usage
 

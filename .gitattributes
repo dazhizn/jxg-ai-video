@@ -1,0 +1,4 @@
+* text=auto eol=lf
+
+# Windows batch installer keeps CRLF so raw downloads are runnable
+install/install-windows.bat -text

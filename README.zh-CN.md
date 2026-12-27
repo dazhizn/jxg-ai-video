@@ -32,6 +32,7 @@
   - 智谱 BigModel（`https://open.bigmodel.cn/api/paas/v4`）：提交文生/图生任务、查询任务状态、获取生成结果。提交内容包含提示词、参数及所选图片。
   - MiniMax（`https://api.minimax.io`、`https://api.minimax.cn`）：提交文生/图生/首尾帧任务、查询任务状态、获取生成结果。提交内容包含提示词、参数及所选图片。
   - fal.ai（`https://queue.fal.run`、`https://rest.fal.ai` 及服务商返回的结果下载地址）：上传所选图片、提交文生/图生/首尾帧任务、查询任务状态、下载生成视频。
+- **一键安装器（可选，仅桌面端）**：安装器会从 CNB 镜像（`https://cnb.cool/dazhizn.ocg/jxg-ai-video`）下载发布文件后复制到 Vault；插件本体不会向 CNB 发起请求。
 - **无遥测**：插件不包含统计、追踪、广告、自动更新或远程代码加载，不会向上述服务商以外的第三方发送数据。
 - **本地保存**：设置、API Key、默认参数、脱敏后的运行日志与结果历史保存在 Vault 的插件配置数据中（`.obsidian/plugins/jxg-ai-video/data.json`）。API Key 在本地明文保存，请勿分享该文件；生成的视频保存在 Vault 的保存目录内。卸载插件不会自动删除已生成的视频文件。
 
@@ -46,13 +47,29 @@ npm run build     # 生成 main.js
 
 ## 安装到 Obsidian
 
-将 `main.js`、`manifest.json`、`styles.css` 复制到你的 Vault 目录：
+### 方式一：社区市场（需能访问 GitHub）
+
+在 Obsidian 中打开「设置 → 第三方插件 → 浏览」，搜索 **JXG AI Video** 并安装。
+
+### 方式二：一键安装器（无代理 / 国内网络推荐）
+
+无需访问 GitHub。安装器从 CNB 镜像下载并校验 SHA256，自动定位 Vault、安装并启用插件：
+
+- **Windows**：下载 [install-windows.bat](https://cnb.cool/dazhizn.ocg/jxg-ai-video/-/releases/download/2.0.7/install-windows.bat)，退出 Obsidian 后双击运行（如出现「Windows 已保护你的电脑」，点「更多信息 → 仍要运行」）。
+- **macOS**：下载 [jxg-installer-macos.zip](https://cnb.cool/dazhizn.ocg/jxg-ai-video/-/releases/download/2.0.7/jxg-installer-macos.zip)，解压后双击 `install-macos.command`（如提示未验证，右键 → 打开）。
+
+> 插件本体使用不需要 GitHub，只需能访问所配置的服务商 API。Obsidian 自带的社区市场安装与自动更新走 GitHub；无代理环境更新时重新运行新版安装器即可（保留插件设置）。安装器仅支持桌面端；iOS 请使用社区市场（需访问 GitHub）。
+
+### 方式三：手动安装
+
+1. 从 [CNB 镜像离线包](https://cnb.cool/dazhizn.ocg/jxg-ai-video/-/releases/download/2.0.7/jxg-ai-video.zip) 或 [2.0.7 Release](https://github.com/dazhizn/jxg-ai-video/releases/tag/2.0.7) 下载。
+2. 将 `main.js`、`manifest.json`、`styles.css` 复制到你的 Vault 目录：
 
 ```
 <Vault>/.obsidian/plugins/jxg-ai-video/
 ```
 
-然后重启 Obsidian，在「设置 → 第三方插件」中启用 **JXG AI Video**。详细步骤见 `docs/LOCAL_INSTALLATION_GUIDE.md`。
+3. 重启 Obsidian，在「设置 → 第三方插件」中启用 **JXG AI Video**。详细步骤见 `docs/LOCAL_INSTALLATION_GUIDE.md`。
 
 ## 使用
 
