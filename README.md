@@ -1,75 +1,75 @@
 # JXG AI Video
 
-JXG AI Video is an independent Obsidian plugin for AI video generation: text-to-video, image-to-video, and start/end frame to video. It works with Zhipu BigModel (including the free `cogvideox-flash` model), MiniMax, and fal.ai using your own API key. The plugin has no account system, hosted credits, ads, analytics, or automatic updates, and saves generated videos to your vault.
+English | [简体中文](./README.zh-CN.md)
 
-独立开发的 Obsidian AI 视频生成插件：**文生视频**、**图生视频**、**首尾帧生视频**。不依赖第三方插件、作者托管服务或账号积分体系，不包含图片生成、聊天、知识库、工作流编辑器等无关功能。使用本插件需自备所选视频服务商的 API Key，详见「网络与隐私」。
+JXG AI Video is an independent Obsidian plugin for AI video generation: **text-to-video**, **image-to-video**, and **start/end frame to video**. It does not depend on any third-party plugin, author-hosted service, or credit system, and it contains no image generation, chat, knowledge base, or workflow editor features. You use your own API key for the video provider you choose. See [Network and privacy](#network-and-privacy) for details.
 
-## 功能
+## Features
 
-- 右侧边栏视频生成面板：生成方式切换、Vault 图片选择与预览、提示词、模型与参数、状态、结果视频预览。界面按主流商业 AI 视频工具重做：自绘模型选择列表（能力摘要）、胶囊参数选项、卡片化素材区、带进度的任务状态，适配 300–700px 侧栏宽度与深浅主题。
-- 首尾帧生视频：首帧和尾帧分别读取、校验并真实传给服务商（不同服务商使用各自的上传/字段）。
-- 多服务商、多模型：按模型能力动态显示参数，不支持的模型/参数在提交前直接报错。
-- 设置页：API Key、服务地址、连接测试、默认模型与默认参数、保存目录、日志与错误记录（Key 自动脱敏）。
-- 生成成功后自动保存到 Vault 指定目录。
+- **Video panel in the right sidebar**: generation mode switcher, vault image picker with preview, prompt input, model and parameter controls, task status, and result playback. The interface is modeled on mainstream AI video tools, with a custom model list (capability summaries), pill-style parameter options, card-based media inputs, and a progress-aware task status. It adapts to 300–700 px sidebars and to light and dark themes.
+- **Start/end frame generation**: the first and last frames are read, validated, and sent separately to the provider using each provider's own upload/field rules.
+- **Multiple providers and models**: parameters are shown dynamically based on model capabilities; unsupported models or parameters are rejected before submission.
+- **Settings tab**: API keys, base URLs, connection test, default model and parameters, save folder, and logs/error records (API keys are automatically redacted).
+- **Automatic save**: generated videos are saved to the configured folder inside your vault.
 
-## 当前内置模型
+## Built-in models
 
-| 服务商 | 模型 | 模式 | 说明 |
+| Provider | Model | Modes | Notes |
 | --- | --- | --- | --- |
-| 智谱 BigModel | `cogvideox-flash` | 文生 | **官方免费模型（0 元/次）**；5/10s，720p/1080p，16:9 或 9:16，提示词 ≤512 字符 |
-| 智谱 BigModel | `cogvideox-flash`（图生） | 图生 | **官方免费**；首帧 Base64 传入（PNG/JPG ≤5MB）；仅首帧，不支持尾帧 |
-| MiniMax 开放平台 | `MiniMax-Hailuo-02` | 文生 / 图生 / 首尾帧 | 768P（6/10s）、1080P（6s）；图片以 Data URL 传入 |
-| fal.ai | `kling/v4.5-preview/text-to-video` | 文生 | 3–45s，480p/1080p，7 种画幅 |
-| fal.ai | `kling/v4.5-preview/image-to-video` | 图生 / 首尾帧 | 3–45s，480p/1080p；尾帧需提示词 |
-| fal.ai | `fal-ai/kling-video/v3/pro/image-to-video` | 图生 / 首尾帧 | 3–15s，可开关原生音频 |
+| Zhipu BigModel | `cogvideox-flash` | Text-to-video | **Official free model ($0 per call)**; 5/10 s, 720p/1080p, 16:9 or 9:16, prompt ≤ 512 characters |
+| Zhipu BigModel | `cogvideox-flash` | Image-to-video | **Official free model**; first frame passed as Base64 (PNG/JPG ≤ 5 MB); first frame only, no end frame |
+| MiniMax Open Platform | `MiniMax-Hailuo-02` | Text / image / start-end frame | 768P (6/10 s), 1080P (6 s); images passed as Data URLs |
+| fal.ai | `kling/v4.5-preview/text-to-video` | Text-to-video | 3–45 s, 480p/1080p, 7 aspect ratios |
+| fal.ai | `kling/v4.5-preview/image-to-video` | Image / start-end frame | 3–45 s, 480p/1080p; end frame requires a prompt |
+| fal.ai | `fal-ai/kling-video/v3/pro/image-to-video` | Image / start-end frame | 3–15 s, optional native audio |
 
-模型清单与参数约束在 `src/core/models.ts` 中集中管理；API 字段依据见 `docs/VIDEO_PLUGIN_ARCHITECTURE.md`。
+Model definitions and parameter constraints are maintained in `src/core/models.ts`; API field details are documented in `docs/VIDEO_PLUGIN_ARCHITECTURE.md`.
 
-## 网络与隐私
+## Network and privacy
 
-- **需自备服务商 API Key**：本插件不内置密钥、额度或代理服务，需自行在所选服务商注册账号并配置 API Key。部分服务商/模型收费（如 MiniMax、fal.ai），智谱 BigModel 的 `cogvideox-flash` 为官方免费模型；实际价格、额度与可用性以服务商为准，本插件不收取任何费用。
-- **网络使用**：仅在生成任务（以及点击「测试连接」）时向所选服务商发起 HTTPS 请求：
-  - 智谱 BigModel（`https://open.bigmodel.cn/api/paas/v4`）：提交文生/图生任务、查询任务状态、获取生成结果。提交内容包含提示词、参数及所选图片。
-  - MiniMax（`https://api.minimax.io`、`https://api.minimax.cn`）：提交文生/图生/首尾帧任务、查询任务状态、获取生成结果。提交内容包含提示词、参数及所选图片。
-  - fal.ai（`https://queue.fal.run`、`https://rest.fal.ai` 及服务商返回的结果下载地址）：上传所选图片、提交文生/图生/首尾帧任务、查询任务状态、下载生成视频。
-- **无遥测**：插件不包含统计、追踪、广告、自动更新或远程代码加载，不会向上述服务商以外的第三方发送数据。
-- **本地保存**：设置、API Key、默认参数、脱敏后的运行日志与结果历史保存在 Vault 的插件配置数据中（`.obsidian/plugins/jxg-ai-video/data.json`）。API Key 在本地明文保存，请勿分享该文件；生成的视频保存在 Vault 的保存目录内。卸载插件不会自动删除已生成的视频文件。
+- **Bring your own API key**: the plugin ships without keys, credits, or proxy services. Register with your chosen provider and configure an API key. Some providers/models are paid (for example MiniMax and fal.ai); Zhipu BigModel's `cogvideox-flash` is an official free model. Actual pricing, quotas, and availability are determined by the provider. The plugin itself charges no fees.
+- **Network access**: HTTPS requests are sent only to the selected provider when you generate a video or click "Test connection":
+  - Zhipu BigModel (`https://open.bigmodel.cn/api/paas/v4`): submit text/image tasks, query task status, fetch results. Submitted data includes the prompt, parameters, and selected images.
+  - MiniMax (`https://api.minimax.io`, `https://api.minimax.cn`): submit text/image/start-end frame tasks, query task status, fetch results. Submitted data includes the prompt, parameters, and selected images.
+  - fal.ai (`https://queue.fal.run`, `https://rest.fal.ai`, and result download URLs returned by the provider): upload selected images, submit text/image/start-end frame tasks, query task status, download generated videos.
+- **No telemetry**: the plugin has no analytics, tracking, advertising, auto-updates, or remote code loading, and does not send data to any third party other than the selected provider.
+- **Local storage**: settings, API keys, default parameters, redacted logs, and result history are stored in the plugin's local data file (`.obsidian/plugins/jxg-ai-video/data.json`). API keys are stored in plaintext on your device; do not share this file. Generated videos are saved in the configured vault folder. Uninstalling the plugin does not delete generated videos.
 
-## 开发
+## Development
 
 ```bash
 npm install
 npm run typecheck
-npm test          # vitest 单测：请求组装 / 校验 / 编排 / 脱敏
-npm run build     # 生成 main.js
+npm test          # vitest unit tests: request building / validation / orchestration / redaction
+npm run build     # produces main.js
 ```
 
-## 安装到 Obsidian
+## Installation
 
-将 `main.js`、`manifest.json`、`styles.css` 复制到你的 Vault 目录：
+Copy `main.js`, `manifest.json`, and `styles.css` into your vault:
 
 ```
 <Vault>/.obsidian/plugins/jxg-ai-video/
 ```
 
-然后重启 Obsidian，在「设置 → 第三方插件」中启用 **JXG AI Video**。详细步骤见 `docs/LOCAL_INSTALLATION_GUIDE.md`。
+Restart Obsidian and enable **JXG AI Video** under Settings → Community plugins. See `docs/LOCAL_INSTALLATION_GUIDE.md` for more details.
 
-## 使用
+## Usage
 
-1. 打开设置 → JXG AI Video，填写智谱 BigModel（免费）、MiniMax 或 fal.ai 的 API Key，点击「测试连接」。
-2. 点击左侧功能区视频图标，或命令面板搜索「打开视频生成面板」。
-3. 选择生成方式与模型，填写提示词/选择图片，点击「生成视频」。
-4. 完成后视频自动保存到 Vault 的保存目录（默认 `JXG-AI-Video`），面板内可直接播放。
+1. Open Settings → JXG AI Video, enter an API key for Zhipu BigModel (free), MiniMax, or fal.ai, and click "Test connection".
+2. Click the video icon in the left ribbon, or run the "Open video generation panel" command from the command palette.
+3. Choose a generation mode and model, enter a prompt or select images, and click "Generate video".
+4. The video is saved to the configured folder (default `JXG-AI-Video`) and can be played directly in the panel.
 
-## 文档
+## Documentation
 
-- `docs/VIDEO_PLUGIN_AUDIT.md` — 独立开发评估与能力边界说明
-- `docs/VIDEO_PLUGIN_ARCHITECTURE.md` — 架构与 API 接入方案
-- `docs/VIDEO_PLUGIN_TEST_REPORT.md` — 测试报告
-- `docs/LOCAL_INSTALLATION_GUIDE.md` — 本地安装与验收指南
+- `docs/VIDEO_PLUGIN_AUDIT.md` — independent development assessment and scope boundaries
+- `docs/VIDEO_PLUGIN_ARCHITECTURE.md` — architecture and API integration details
+- `docs/VIDEO_PLUGIN_TEST_REPORT.md` — test report
+- `docs/LOCAL_INSTALLATION_GUIDE.md` — local installation and acceptance guide
 
-## 许可
+## License
 
-MIT。本项目由 JxgAI 独立开发与维护，版权归 JxgAI 所有，详见 `LICENSE` 与 `NOTICE`。
+MIT. Independently developed and maintained by JxgAI; copyright belongs to JxgAI. See `LICENSE` and `NOTICE`.
 
-作者主页：[GitHub](https://github.com/dazhizn) · [CNB](https://cnb.cool/u/vens)
+Author: [GitHub](https://github.com/dazhizn) · [CNB](https://cnb.cool/u/vens)
