@@ -1,6 +1,6 @@
 {
   "name": "jxg-ai-video",
-  "version": "2.0.6",
+  "version": "2.0.7",
   "description": "JXG AI Video — 独立 Obsidian AI 视频生成插件（文生视频 / 图生视频 / 首尾帧生视频）",
   "main": "main.js",
   "private": true,

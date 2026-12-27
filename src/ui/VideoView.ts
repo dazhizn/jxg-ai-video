@@ -5,7 +5,6 @@ import { runGeneration } from "../core/generationService";
 import {
 	getModel,
 	getProvider,
-	listModels,
 	modeLabel,
 	modelDefaultGroupedParams,
 	modelsForMode,

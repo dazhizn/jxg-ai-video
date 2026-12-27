@@ -57,12 +57,12 @@ export function sleepWithAbort(milliseconds: number, signal?: AbortSignal): Prom
 			reject(createAbortError());
 			return;
 		}
-		const timer = setTimeout(() => {
+		const timer = window.setTimeout(() => {
 			signal?.removeEventListener("abort", onAbort);
 			resolve();
 		}, milliseconds);
 		const onAbort = (): void => {
-			clearTimeout(timer);
+			window.clearTimeout(timer);
 			reject(createAbortError());
 		};
 		signal?.addEventListener("abort", onAbort, { once: true });

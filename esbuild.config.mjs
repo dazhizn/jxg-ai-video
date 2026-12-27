@@ -2,7 +2,7 @@ import esbuild from "esbuild";
 import { builtinModules } from "node:module";
 
 const banner = `/*
-JXG AI Video (jxg-ai-video) v2.0.6
+JXG AI Video (jxg-ai-video) v2.0.7
 Generated/bundled file by esbuild. Source lives in src/.
 Independently developed by JxgAI.
 */

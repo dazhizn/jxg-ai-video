@@ -1,5 +1,7 @@
 # JXG AI Video
 
+JXG AI Video is an independent Obsidian plugin for AI video generation: text-to-video, image-to-video, and start/end frame to video. It works with Zhipu BigModel (including the free `cogvideox-flash` model), MiniMax, and fal.ai using your own API key. The plugin has no account system, hosted credits, ads, analytics, or automatic updates, and saves generated videos to your vault.
+
 独立开发的 Obsidian AI 视频生成插件：**文生视频**、**图生视频**、**首尾帧生视频**。不依赖第三方插件、作者托管服务或账号积分体系，不包含图片生成、聊天、知识库、工作流编辑器等无关功能。使用本插件需自备所选视频服务商的 API Key，详见「网络与隐私」。
 
 ## 功能
