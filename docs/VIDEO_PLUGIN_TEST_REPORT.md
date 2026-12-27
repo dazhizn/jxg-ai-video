@@ -352,3 +352,14 @@
 - 2.0.7 发布：`tsc` 通过、62 项单测通过；构建 `main.js` 82,692B / `manifest.json` 337B / `styles.css` 50,101B；commit `1210c50`，tag `2.0.7`，Release `https://github.com/dazhizn/jxg-ai-video/releases/tag/2.0.7` 资产 `uploaded`，下载 `main.js` SHA-256 与本地一致；`versions.json` 追加 `2.0.7: 1.7.2`。
 - 已同步 2.0.7 三文件到 `<Vault 路径>/.obsidian/plugins/jxg-ai-video/`（哈希一致）；`data.json` 未改动（18:11:07 / 10,792B）。
 - 目录复核：`2.0.7` 为 `Completed`；随后 `main` 分支预览扫描（commit `bc3c93d`）为 `Completed`，README 警告已消除，仅剩 `SettingsTab.ts` 的 `getSettingDefinitions` Warning 与 `display` deprecation Recommendation。当前目录条目仍为草稿，待点击 **Publish** 公开。
+
+## 17. 公开上架与 CNB 版本同步（2026-12-27 19:00–19:15）
+
+- 用户已 Publish；`https://community.obsidian.md/plugins/jxg-ai-video` 返回 200 并显示 JXG AI Video 2.0.7，公开上架完成。
+- CNB 仓库 `https://cnb.cool/dazhizn.ocg/jxg-ai-video`（公开）已建；本地新增 `cnb` remote，推送 `main` 与 tags `2.0.6` / `2.0.7`，refs 与 GitHub 一致。CNB Release 2.0.7（id `2137142858544680960`）已创建，非草稿、设为最新。
+- 核实结论：CNB 官方迁移文档（Code Import / Git Sync / `git push --mirror`）只同步 Git refs，**不含 GitHub Release 附件**；本机 CNB 令牌仅 `repo-code:rw`，OpenAPI 创建/上传附件返回 403（缺 `repo-release:rw`）。因此改用 CNB 云原生构建流水线，其运行期 `CNB_TOKEN` 临时票据可上传附件，无需新建令牌。
+- 新增 `.cnb.yml` 与 `.cnb/web_trigger.yml`（commit `032d44e`、`ad401f4`，已同步 GitHub 与 CNB `main` = `ad401f4`）：
+  - `$: tag_push`：推送新 tag 到 CNB 时，从 GitHub Release 下载 `main.js` / `manifest.json` / `styles.css`，用内置 `git:release`（`overlying: true`、`descriptionFromFile`）更新 Release，再用 `cnbcool/attachments:latest` 上传附件。
+  - `main: web_trigger_sync_release` + 分支页「Sync GitHub Release assets」按钮：可手动指定版本补同步。
+- 验证：手动触发两次 `web_trigger_sync_release`（版本 2.0.7）均成功；CNB Release 2.0.7 现有 3 个附件（main.js 82,692B / manifest.json 337B / styles.css 50,101B），下载后 SHA-256 与本地及 GitHub 资产一致；描述已由流水线写入（含 GitHub 镜像地址）；`name` 为 `2.0.7`（与 GitHub 侧一致）、`draft=false`、`is_latest=true`。第二次触发验证了重复上传不破坏现有附件。
+- 已知范围：新增两个 CI 配置文件，不改动插件核心功能、排版布局与功能命名；`tag_push` 自动触发路径尚未用新 tag 实测（手动 web_trigger 路径已实测通过）；移动端、Obsidian 1.7.2、真实 API Key 端到端生成仍未实测。
