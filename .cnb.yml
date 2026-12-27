@@ -11,14 +11,12 @@ $:
           image: node:20
           script:
             - set -e
-            - TAG="$CNB_BRANCH"
-            - case "$TAG" in ''|*[!0-9.]*) echo "Not a release tag: $TAG"; exit 1 ;; esac
-            - for f in main.js manifest.json styles.css; do curl -fsSL --retry 3 -o "$f" "https://github.com/dazhizn/jxg-ai-video/releases/download/${TAG}/${f}"; done
+            - for f in main.js manifest.json styles.css; do curl -fsSL --retry 3 -o "$f" "https://github.com/dazhizn/jxg-ai-video/releases/download/$CNB_BRANCH/$f"; done
             - sha256sum main.js manifest.json styles.css
-            - node scripts/render-installers.mjs "$TAG" . .release-assets install
-            - cp ".release-assets/jxg-installer-macos-${TAG}.zip" .release-assets/jxg-installer-macos.zip
-            - cp ".release-assets/jxg-ai-video-${TAG}.zip" .release-assets/jxg-ai-video.zip
-            - printf 'JXG AI Video %s\n\nRelease assets are mirrored from https://github.com/dazhizn/jxg-ai-video/releases/tag/%s\nNeeds Obsidian 1.7.2 or later. See README for network and privacy notes.\n' "$TAG" "$TAG" > release_body.md
+            - node scripts/render-installers.mjs "$CNB_BRANCH" . .release-assets install
+            - cp ".release-assets/jxg-installer-macos-$CNB_BRANCH.zip" .release-assets/jxg-installer-macos.zip
+            - cp ".release-assets/jxg-ai-video-$CNB_BRANCH.zip" .release-assets/jxg-ai-video.zip
+            - printf 'JXG AI Video %s\n\nRelease assets are mirrored from https://github.com/dazhizn/jxg-ai-video/releases/tag/%s\nNeeds Obsidian 1.7.2 or later. See README for network and privacy notes.\n' "$CNB_BRANCH" "$CNB_BRANCH" > release_body.md
         - name: Ensure CNB release exists
           type: git:release
           options:
@@ -45,25 +43,23 @@ main:
           image: node:20
           script:
             - set -e
-            - TAG="${SYNC_TAG:-$(curl -fsSL --retry 3 https://api.github.com/repos/dazhizn/jxg-ai-video/releases/latest | sed -n 's/.*"tag_name"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p')}"
-            - case "$TAG" in ''|*[!0-9.]*) echo "No valid release tag resolved: $TAG"; exit 1 ;; esac
-            - for f in main.js manifest.json styles.css; do curl -fsSL --retry 3 -o "$f" "https://github.com/dazhizn/jxg-ai-video/releases/download/${TAG}/${f}"; done
+            - for f in main.js manifest.json styles.css; do curl -fsSL --retry 3 -o "$f" "https://github.com/dazhizn/jxg-ai-video/releases/download/$SYNC_TAG/$f"; done
             - sha256sum main.js manifest.json styles.css
-            - node scripts/render-installers.mjs "$TAG" . .release-assets install
-            - cp ".release-assets/jxg-installer-macos-${TAG}.zip" .release-assets/jxg-installer-macos.zip
-            - cp ".release-assets/jxg-ai-video-${TAG}.zip" .release-assets/jxg-ai-video.zip
-            - printf 'JXG AI Video %s\n\nRelease assets are mirrored from https://github.com/dazhizn/jxg-ai-video/releases/tag/%s\nNeeds Obsidian 1.7.2 or later. See README for network and privacy notes.\n' "$TAG" "$TAG" > release_body.md
+            - node scripts/render-installers.mjs "$SYNC_TAG" . .release-assets install
+            - cp ".release-assets/jxg-installer-macos-$SYNC_TAG.zip" .release-assets/jxg-installer-macos.zip
+            - cp ".release-assets/jxg-ai-video-$SYNC_TAG.zip" .release-assets/jxg-ai-video.zip
+            - printf 'JXG AI Video %s\n\nRelease assets are mirrored from https://github.com/dazhizn/jxg-ai-video/releases/tag/%s\nNeeds Obsidian 1.7.2 or later. See README for network and privacy notes.\n' "$SYNC_TAG" "$SYNC_TAG" > release_body.md
         - name: Ensure CNB release exists
           type: git:release
           options:
             overlying: true
             latest: true
-            tag: $TAG
+            tag: $SYNC_TAG
             descriptionFromFile: release_body.md
         - name: Upload assets to CNB release
           image: cnbcool/attachments:latest
           settings:
-            tag: $TAG
+            tag: $SYNC_TAG
             attachments:
               - ./main.js
               - ./manifest.json
