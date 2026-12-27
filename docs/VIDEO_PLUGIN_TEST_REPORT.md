@@ -363,3 +363,13 @@
   - `main: web_trigger_sync_release` + 分支页「Sync GitHub Release assets」按钮：可手动指定版本补同步。
 - 验证：手动触发两次 `web_trigger_sync_release`（版本 2.0.7）均成功；CNB Release 2.0.7 现有 3 个附件（main.js 82,692B / manifest.json 337B / styles.css 50,101B），下载后 SHA-256 与本地及 GitHub 资产一致；描述已由流水线写入（含 GitHub 镜像地址）；`name` 为 `2.0.7`（与 GitHub 侧一致）、`draft=false`、`is_latest=true`。第二次触发验证了重复上传不破坏现有附件。
 - 已知范围：新增两个 CI 配置文件，不改动插件核心功能、排版布局与功能命名；`tag_push` 自动触发路径尚未用新 tag 实测（手动 web_trigger 路径已实测通过）；移动端、Obsidian 1.7.2、真实 API Key 端到端生成仍未实测。
+
+## 18. 对齐 JXG-Image-Manager：Windows/macOS 一键安装器与 CNB 镜像同步（2026-12-27 19:36–19:52）
+
+- 真实需求：课程学员无 GitHub 访问环境，需双击安装器完成插件安装。只读参考同目录 `JXG-Image-Manager`（未修改该项目），复用其原理：`install/install-windows.bat`（CRLF，内嵌 PowerShell payload）、`install/install-macos.command`（bash 3.2 + perl JSON::PP）、从 CNB Release 下载三件套 → 校验 SHA256 → 校验 `manifest.json` → 定位 Vault（`JXG_VAULT_PATH` 或 Obsidian 配置）→ 确认 Obsidian 已退出 → 复制到 `<Vault>/.obsidian/plugins/jxg-ai-video`（保留 `data.json`）→ 合并写入 `community-plugins.json` 启用插件；另生成 macOS 安装器 zip 与离线整包 zip。
+- 新增文件：`install/install-windows.bat.tpl`、`install/install-macos.command.tpl`、渲染成品 `install/install-windows.bat`（187 行全 CRLF）/ `install/install-macos.command`（0755）、`scripts/render-installers.mjs`（零依赖 Node 脚本，按 GitHub 下载产物现场计算 SHA256 并注入安装器、生成 zip）、`.gitattributes`（`install/install-windows.bat -text` 保持 CRLF）。
+- 升级 `.cnb.yml`：下载与渲染阶段指定 `image: node:20`，运行 `scripts/render-installers.mjs`，上传 7 个资产到 CNB Release：`main.js`、`manifest.json`、`styles.css`、`install-windows.bat`、`install-macos.command`、`jxg-installer-macos.zip`、`jxg-ai-video.zip`。`.cnb/web_trigger.yml` 保留 `SYNC_TAG` 默认 `2.0.7`（发新版需更新默认值或手填 tag）。
+- 平台实测发现：CNB 流水线 script 中的 `${VAR}` / `$(...)` 会被模板预处理（首次构建报 `sh: 1: [object Object]: not found`，退出 127）；已改为仅使用 `$SYNC_TAG` / `$CNB_BRANCH` 简单展开，重跑成功（构建 `cnb-btp-1karlc545`，绿勾，35.7s）。
+- README.md / README.zh-CN.md 增补「社区市场 / 一键安装器 / 手动安装」三种方式与 CNB 下载披露；`docs/LOCAL_INSTALLATION_GUIDE.md` 同步修正版本与安装器说明。插件核心代码、排版与功能命名未改动；`npm run typecheck` 与 62 项单测通过。
+- 同步与核对：CNB `main` = `a438f8e`；GitHub `main` 因代理 `git push` 502 改用 Git Data API + Contents API 同步，commit hash 不同但 tree/文件内容一致。CNB Release 2.0.7 现有 7 个附件，下载核对：`main.js` `773af27e…`、`manifest.json` `8d4db877…`、`styles.css` `ed9d7e63…`、`install-windows.bat` `e64c9a1e…`、`install-macos.command` `3138a734…` 与本地完全一致；两个 zip 通过 CRC 校验，内部文件与本地一致、macOS 命令权限 0755；双端安装器内嵌的 3 个 SHA256 均与实际插件文件匹配。
+- 安装器验证范围：在隔离 Vault 按安装器等价步骤完成下载、SHA256 校验、manifest 校验、复制与 `community-plugins.json` 合并（保留 `data.json`），全部通过；Windows 双击 `.bat` 端到端（含 Obsidian 进程检测）因本机用户 Obsidian 正在运行未实测；macOS 脚本未在 macOS 实机运行；CNB `tag_push` 自动路径仍未实测。
