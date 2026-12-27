@@ -340,3 +340,15 @@
 | 安装同步 | 通过 | 已覆盖 `<Vault 路径>/.obsidian/plugins/jxg-ai-video/` 的 `main.js` / `manifest.json` / `styles.css`，与本地产物 SHA-256 一致；`data.json` 未改动（仍 13:43:32 / 5555B） |
 | 隔离环境清理 | 通过 | 测试实例已停止；临时 `.test-vault` 与临时截图/脚本已删除 |
 | 未验证 | 待办 | 移动端与 Obsidian 1.7.2 未实测；真实 API 生成链路仍未用真实 Key 实测；GitHub 仓库/Release 与目录提交尚未执行（需用户账号操作） |
+
+## 16. 社区目录提交与 2.0.7 修订（2026-12-27 18:07–18:45）
+
+- 已在 `community.obsidian.md` 提交公开仓库 `https://github.com/dazhizn/jxg-ai-video`（`2.0.6`，commit `dee0cc8`）；自动审核状态 `Completed`，无可阻断错误，仅 Warning / Recommendation。
+- 2.0.6 审核反馈与处理：
+  - Warning：README 不含英文 → 已将 `README.md` 改为英文主体，中文说明移至 `README.zh-CN.md`（顶部互链）。
+  - Warning：`setTimeout` / `clearTimeout`（`src/core/http.ts`）→ 改为 `window.setTimeout` / `window.clearTimeout`（弹窗兼容）。
+  - Recommendation：`listModels` 未使用（`src/ui/VideoView.ts`）→ 删除导入。
+  - 保留项（不影响审核通过，未改动）：`PluginSettingTab.getSettingDefinitions()` 未实现 / `display()` 已弃用（自定义设置页 UI 的已知取舍，迁移声明式 API 会改变现有排版）；缺少 release 资产 GitHub artifact attestations；Vault 枚举（历史视频扫描 `vault.getFiles()`）；剪贴板访问（复制路径功能）。
+- 2.0.7 发布：`tsc` 通过、62 项单测通过；构建 `main.js` 82,692B / `manifest.json` 337B / `styles.css` 50,101B；commit `1210c50`，tag `2.0.7`，Release `https://github.com/dazhizn/jxg-ai-video/releases/tag/2.0.7` 资产 `uploaded`，下载 `main.js` SHA-256 与本地一致；`versions.json` 追加 `2.0.7: 1.7.2`。
+- 已同步 2.0.7 三文件到 `<Vault 路径>/.obsidian/plugins/jxg-ai-video/`（哈希一致）；`data.json` 未改动（18:11:07 / 10,792B）。
+- 目录复核：`2.0.7` 为 `Completed`；随后 `main` 分支预览扫描（commit `bc3c93d`）为 `Completed`，README 警告已消除，仅剩 `SettingsTab.ts` 的 `getSettingDefinitions` Warning 与 `display` deprecation Recommendation。当前目录条目仍为草稿，待点击 **Publish** 公开。

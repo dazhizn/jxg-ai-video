@@ -2,7 +2,7 @@
 
 排查与整改日期：2026-12-27
 排查对象：JXG AI Video `2.0.6`（`manifest.id = jxg-ai-video`）
-当前结论：**代码、仓库文件与 GitHub 发布（公开仓库 + `2.0.6` Release）均已完成；仅剩在 `community.obsidian.md` 登录 Obsidian 账号、绑定 GitHub 并提交目录审核（B1 最后一步，需用户账号操作）**。可选增强项（移动端实测、1.7.2 实测、真实 API 生成实测）见第三节。
+当前结论：**已提交 `community.obsidian.md` 并完成自动审核（`Completed`，无可阻断错误）；草稿状态，待点击 Publish 公开**。2.0.6 审核中的源码/README 警告已在 `2.0.7` 修复并复核，剩余仅为自定义设置页的声明式 API 提示与非阻断建议（详见第六节）。
 
 作者主页（用户确认，2026-12-27）：
 
@@ -71,9 +71,24 @@
 
 ## 五、剩余步骤（发布操作）
 
-1. ~~在 `dazhizn` 下创建公开仓库并推送源码~~ —— 已完成（`https://github.com/dazhizn/jxg-ai-video`，`main` 分支 `dee0cc8`）。
-2. ~~创建 tag `2.0.6` 的 GitHub Release 并上传三个附件~~ —— 已完成（`https://github.com/dazhizn/jxg-ai-video/releases/tag/2.0.6`）。
-3. 在 `community.obsidian.md` 登录 Obsidian 账号并绑定 GitHub 账号 `dazhizn`，添加插件（仓库填 `https://github.com/dazhizn/jxg-ai-video`），按自动审核反馈处理。
+1. ~~在 `dazhizn` 下创建公开仓库并推送源码~~ —— 已完成（`https://github.com/dazhizn/jxg-ai-video`，`main` 分支）。
+2. ~~创建 tag `2.0.6` 的 GitHub Release 并上传三个附件~~ —— 已完成；后续 `2.0.7` 修订版已发布：`https://github.com/dazhizn/jxg-ai-video/releases/tag/2.0.7`。
+3. ~~在 `community.obsidian.md` 登录 Obsidian 账号并绑定 GitHub 账号 `dazhizn`，添加插件~~ —— 已提交，自动审核 `Completed`；草稿条目 `https://community.obsidian.md/account/plugins/jxg-ai-video`，待点击 **Publish** 公开。
+
+## 六、社区目录审核结果与 2.0.7 处理（2026-12-27 18:07–18:45）
+
+| 审核项 | 级别 | 处理 |
+| --- | --- | --- |
+| README 不含英文 | Warning | 已修复：`README.md` 改为英文主体，中文说明移至 `README.zh-CN.md` 并互链；分支预览扫描已无此警告 |
+| `setTimeout` / `clearTimeout`（`src/core/http.ts:60,65`） | Warning | 已修复：改为 `window.setTimeout` / `window.clearTimeout` |
+| `listModels` 已定义但未使用（`src/ui/VideoView.ts:8`） | Recommendation | 已修复：删除未使用导入 |
+| `SettingsTab` 未实现 `getSettingDefinitions()`（`src/ui/SettingsTab.ts:8`） | Warning | 保留：自定义设置页依赖 `display()`，迁移声明式 API 会改变现有排版与功能命名；非阻断 |
+| `display()` 自 1.13.0 弃用（`SettingsTab.ts:195,290`） | Recommendation | 保留：同上 |
+| Release 资产缺少 GitHub artifact attestations | Recommendation | 保留：需新增 CI 工作流与构建证明，非阻断，可后续评估 |
+| Vault 枚举（`vault.getFiles()` 扫描历史视频） | Recommendation | 保留：历史视频扫描功能所需，仅本地读取 |
+| 剪贴板访问 | Recommendation | 保留：复制路径功能所需，由用户点击触发 |
+
+复核结果：`2.0.7`（commit `1210c50`）自动审核 `Completed`；`main` 分支预览扫描（commit `bc3c93d`）`Completed`。当前条目为草稿状态，未公开。
 
 可选：上架前在移动端和 Obsidian 1.7.2 各做一次实际打开验证；用真实 API Key 完成一次端到端生成。
 
@@ -84,4 +99,5 @@
 - 2026-12-27 首次排查：新增本清单文件，未改代码。
 - 2026-12-27 17:39：`manifest.json` 的 `authorUrl` 改为 `https://github.com/dazhizn`。
 - 2026-12-27 17:43–17:50 合规整改：修改 `manifest.json`（`description`）、新增 `versions.json`、`README.md`（披露与作者主页）、`.gitignore`、`src/main.ts`、`src/ui/SettingsTab.ts`、`src/ui/VideoView.ts`、`styles.css`、`docs/LOCAL_INSTALLATION_GUIDE.md`、`docs/VIDEO_PLUGIN_TEST_REPORT.md`；未改核心功能、参数约束、模型/服务商命名、设置项/按钮/命令/视图命名与页面排版结构；已重新构建并同步到 Vault。
+- 2026-12-27 18:07–18:45 目录审核与 2.0.7：按审核反馈修改 `src/core/http.ts`（`window.setTimeout/clearTimeout`）、`src/ui/VideoView.ts`（删未用导入）、`README.md`（英文主体）+ 新增 `README.zh-CN.md`、版本号 `2.0.7`（manifest/package/package-lock/esbuild/versions.json）；构建、测试通过，发布 `2.0.7` Release 并同步 Vault；社区目录草稿审核与分支预览扫描均 `Completed`，待 Publish。
 - 2026-12-27 17:53 GitHub 发布：`git init -b main` → 初始提交 `dee0cc8` → tag `2.0.6` → 推送 `dazhizn/jxg-ai-video` → 创建 Release 并上传 `main.js`/`manifest.json`/`styles.css`（下载校验通过）。
